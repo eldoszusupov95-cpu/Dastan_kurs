@@ -8,8 +8,9 @@ import CartPage    from './pages/CartPage.jsx'
 import ChatList    from './pages/ChatList.jsx'
 import ChatWin     from './pages/ChatWin.jsx'
 import TrackPage   from './pages/TrackPage.jsx'
-import ProfilePage from './pages/ProfilePage.jsx'
-import BottomNav   from './components/BottomNav.jsx'
+import ProfilePage    from './pages/ProfilePage.jsx'
+import RestaurantPage from './pages/RestaurantPage.jsx'
+import BottomNav      from './components/BottomNav.jsx'
 import Toasts      from './components/Toasts.jsx'
 
 function Guard({ children }) {
@@ -36,7 +37,8 @@ function Shell() {
           <Route path="/cart"       element={<Guard><CartPage /></Guard>} />
           <Route path="/chat"       element={<Guard><ChatList /></Guard>} />
           <Route path="/chat/:mode" element={<Guard><ChatWin /></Guard>} />
-          <Route path="/track"      element={<Guard><TrackPage /></Guard>} />
+          <Route path="/restaurant/:id" element={<Guard><RestaurantPage /></Guard>} />
+          <Route path="/track"          element={<Guard><TrackPage /></Guard>} />
           <Route path="/profile"    element={<Guard><ProfilePage /></Guard>} />
           <Route path="*"           element={<Navigate to={user?'/':'/auth'} replace />} />
         </Routes>

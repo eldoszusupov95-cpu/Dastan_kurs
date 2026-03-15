@@ -1,9 +1,16 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+
 export default function RestCard({ rest }) {
+  const nav = useNavigate()
   const [fav, setFav] = useState(false)
   const [ok,  setOk]  = useState(true)
+
   return (
-    <div style={{ background:'var(--card)', borderRadius:16, overflow:'hidden', boxShadow:'var(--s1)', border:'1px solid var(--bd)', margin:'0 14px 12px' }}>
+    <div
+      onClick={() => nav(`/restaurant/${rest.id}`)}
+      style={{ background:'var(--card)', borderRadius:16, overflow:'hidden', boxShadow:'var(--s1)', border:'1px solid var(--bd)', margin:'0 14px 12px', cursor:'pointer' }}
+    >
       <div style={{ height:140, position:'relative', background:'var(--gl)', overflow:'hidden' }}>
         {ok ? <img src={rest.img} alt={rest.name} style={{ width:'100%', height:'100%', objectFit:'cover', display:'block' }} onError={() => setOk(false)} />
              : <div style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center', fontSize:52 }}>🍽</div>}
